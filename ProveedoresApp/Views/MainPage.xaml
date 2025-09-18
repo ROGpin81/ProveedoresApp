@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ProveedoresApp.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:ProveedoresApp.ViewModels">
+
+    <ContentPage.Padding>
+        <OnPlatform x:TypeArguments="Thickness">
+            <On Platform="Android,iOS" Value="16,32,16,16"/>
+            <On Platform="WinUI,MacCatalyst" Value="24"/>
+        </OnPlatform>
+    </ContentPage.Padding>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16">
+
+            <!-- Título -->
+            <Label Text="Proveedores" FontSize="24" FontAttributes="Bold"/>
+
+            <!-- Mensajes de estado -->
+            <Frame Padding="8" BackgroundColor="{AppThemeBinding Light=#F2F2F2, Dark=#222}"
+                   HasShadow="False" CornerRadius="8">
+                <Label Text="{Binding StatusMessage}" FontSize="12" />
+            </Frame>
+
+            <!-- Formulario -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+
+                <Label Text="Nombre" Grid.Row="0" Grid.Column="0"/>
+                <Entry Text="{Binding Nombre}" Placeholder="Nombre del proveedor"
+                       Grid.Row="0" Grid.Column="1"/>
+
+                <Label Text="Empresa" Grid.Row="1" Grid.Column="0"/>
+                <Entry Text="{Binding Empresa}" Placeholder="Empresa"
+                       Grid.Row="1" Grid.Column="1"/>
+
+                <Label Text="Email" Grid.Row="2" Grid.Column="0"/>
+                <Entry Text="{Binding Email}" Keyboard="Email"
+                       Placeholder="correo@dominio.com"
+                       Grid.Row="2" Grid.Column="1"/>
+
+                <Label Text="Teléfono" Grid.Row="3" Grid.Column="0"/>
+                <Entry Text="{Binding Telefono}" Keyboard="Telephone"
+                       Placeholder="+504 ..."
+                       Grid.Row="3" Grid.Column="1"/>
+
+                <Label Text="Dirección" Grid.Row="4" Grid.Column="0"/>
+                <Entry Text="{Binding Direccion}" Placeholder="Dirección"
+                       Grid.Row="4" Grid.Column="1"/>
+
+                <!-- Botones -->
+                <HorizontalStackLayout Grid.Row="5" Grid.ColumnSpan="2" Spacing="12" Margin="0,8,0,0">
+                    <Button Text="Guardar" 
+                            Command="{Binding GuardarAsyncCommand}" />
+                    <Button Text="Nuevo"
+                            Command="{Binding NuevoAsyncCommand}" />
+                    <Button Text="Eliminar"
+                            Command="{Binding EliminarAsyncCommand}"
+                            CommandParameter="{Binding SelectedProveedor, Source={x:Reference Name=Root}}" />
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- Lista -->
+            <CollectionView x:Name="Root"
+                            ItemsSource="{Binding Proveedores}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedProveedor, Mode=TwoWay}">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="16" Spacing="4">
+                        <Label Text="No hay proveedores aún."/>
+                        <Label Text="Agrega tu primer registro con el botón Guardar." FontSize="12"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Proveedor"
+                                  xmlns:models="clr-namespace:ProveedoresApp.Models">
+                        <Frame Margin="0,6"
+                               Padding="10"
+                               HasShadow="False"
+                               BorderColor="{AppThemeBinding Light=#DDD, Dark=#444}"
+                               CornerRadius="10">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="6">
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Nombre}" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Grid.Column="0"
+                                       Text="{Binding Empresa}" FontSize="12" />
+                                <Label Grid.Row="2" Grid.Column="0"
+                                       Text="{Binding Email}" FontSize="12" />
+                                <Label Grid.Row="2" Grid.Column="1"
+                                       Text="{Binding Telefono}" FontSize="12" HorizontalTextAlignment="End" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Botón refrescar (opcional) -->
+            <Button Text="Refrescar" Command="{Binding LoadAsyncCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
